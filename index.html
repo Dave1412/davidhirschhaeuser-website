@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>David Hirschhäuser | Mensch, KI und Vertrieb aus Bünde</title>
-<meta name="claude:search" content="Persönliche Website auf dunklem Nachtblau mit hellblauer Schrift und einem korallroten Akzent, die sich beim Laden und beim Scrollen von vielen kleinen beschrifteten Cursorn sichtbar aufbaut. Abschnitte für Einstieg mit Porträt, Der Mensch, Werdegang als Zeitstrahl, heutige Arbeit, Haltung zu KI, privaten Steckbrief mit laufender Bildergalerie und Links, dazu Impressum und Datenschutz.">
+<meta name="claude:search" content="Persönliche Website auf dunklem Nachtblau mit hellblauer Schrift und einem korallroten Akzent, die sich beim Laden und beim Scrollen von vielen kleinen beschrifteten Cursorn sichtbar aufbaut. Abschnitte für Einstieg mit Porträt, Der Mensch, Werdegang als Zeitstrahl, heutige Arbeit, Haltung zu KI, privaten Steckbrief mit Bildergalerie, die als Karussell um eine freigestellte Figur kreist und Links, dazu Impressum und Datenschutz.">
 <meta name="description" content="David Hirschhäuser aus Bünde: erst der Mensch, dann der KI-Experte mit Vertriebs-DNA. Vom Bodensee nach OWL, über 30 Jahre Vertrieb, heute KI im Mittelstand mit COBUS Intelligence.">
 <meta name="author" content="David Hirschhäuser">
 <meta name="robots" content="index, follow">
@@ -192,31 +192,57 @@
   .profile dd { margin: 0; font-size: 18px; }
 
   .gallery-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; }
-  /* Galerie läuft endlos von rechts nach links; Maus oder Finger darauf hält sie an. */
-  .gallery {
-    overflow: hidden; padding-bottom: 12px; margin-inline: calc(var(--gutter) * -1);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  /* Galerie als Karussell: Bildkacheln kreisen auf einer Ellipse um die freigestellte Figur, vorne groß, hinten klein. */
+  .g-src { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+  .g-src figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .g-src img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+  .g-src figcaption { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+  .stage-on .g-src { display: none; }
+  .stage { display: none; }
+  .stage-on .stage { display: block; }
+  .orbit { position: relative; height: clamp(500px, 58vw, 760px); overflow: hidden; border-radius: var(--radius); touch-action: pan-y; }
+  .orbit-glow { position: absolute; left: 50%; top: 52%; width: 70%; height: 70%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(255, 92, 122, .18), transparent); pointer-events: none; }
+  .orbit-ring { position: absolute; left: 50%; top: 66%; border: 1px dashed rgba(220, 235, 255, .12); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+  .orbit-figure {
+    position: absolute; left: 50%; bottom: 0; height: 94%; width: auto; transform: translateX(-50%); z-index: 50;
+    filter: drop-shadow(0 0 40px rgba(255, 92, 122, .28)); transition: opacity .5s ease;
   }
-  .gallery-track { display: flex; gap: 14px; width: max-content; }
-  .gallery.run .gallery-track { animation: drift var(--dur, 120s) linear infinite; }
-  .gallery.run:hover .gallery-track, .gallery.paused .gallery-track { animation-play-state: paused; }
-  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 7px)); } }
-  @media (prefers-reduced-motion: reduce) {
-    .gallery { overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: 0; -webkit-mask-image: none; mask-image: none; }
-    .gallery-track { animation: none !important; }
-    .gallery .clone { display: none; }
+  .orbit.is-open .orbit-figure { opacity: .12; }
+  .tile {
+    position: absolute; left: 0; top: 0; width: var(--tw, 120px); aspect-ratio: 4 / 5; padding: 0; margin: 0;
+    border: 1px solid rgba(220, 235, 255, .18); border-radius: 14px; overflow: hidden; background: var(--surface); cursor: pointer;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .45); will-change: transform, opacity;
+    transition: border-color .3s ease, box-shadow .3s ease;
   }
-  .gallery figure {
-    flex: 0 0 auto; min-width: 0; margin: 0; scroll-snap-align: start;
-    display: flex; flex-direction: column; gap: 10px;
+  .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile span {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 6px 5px; font-family: var(--font-mono); font-size: 9px;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--ink); text-align: center;
+    background: linear-gradient(transparent, rgba(6, 13, 32, .85)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  /* Feste Höhe, Breite folgt dem Bildformat; auf dem Handy höchstens 82 % der Breite, damit das nächste Bild anschaut. */
-  .gallery img {
-    display: block; height: clamp(280px, 40vw, 440px); width: auto; max-width: min(82vw, 660px);
-    object-fit: cover; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line);
+  .tile.active { border: 2px solid var(--accent); box-shadow: 0 0 0 4px rgba(255, 92, 122, .18), 0 0 30px rgba(255, 92, 122, .45); }
+  .orbit-photo { position: absolute; inset: 5% 18%; z-index: 60; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+  .orbit.is-open .orbit-photo { opacity: 1; pointer-events: auto; cursor: zoom-out; }
+  .orbit-photo img { cursor: default; }
+  .orbit-photo img {
+    position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; width: auto; height: auto;
+    border-radius: var(--radius); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
   }
-  .gallery figcaption { font-family: var(--font-mono); font-size: 12px; color: var(--muted); padding-left: 4px; }
+  .stage-meta { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 22px; }
+  .stage-count { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+  .stage-count b { color: var(--accent); font-weight: 500; }
+  .stage-title { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: clamp(30px, 4.4vw, 56px); line-height: 1; margin-top: 6px; }
+  .stage-ctrl { display: flex; gap: 8px; flex: none; }
+  .stage-ctrl button {
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface);
+    color: var(--ink); font: 500 16px/1 var(--font-mono); cursor: pointer; transition: border-color .2s, color .2s;
+  }
+  .stage-ctrl button:hover { border-color: var(--accent); color: var(--accent); }
+  @media (max-width: 720px) {
+    .orbit { height: min(132vw, 560px); }
+    .orbit-photo { inset: 8% 4%; }
+    .tile span { display: none; }
+  }
 
   /* Abschluss */
   .outro h2 { font-size: clamp(60px, 11vw, 160px); }
@@ -443,8 +469,27 @@
       <div class="gallery-head" data-build="div.galerie">
         <span class="mono">Bilder · Kindheit, Fotografie, unterwegs</span>
       </div>
-      <div class="gallery" id="gallery" aria-label="Bildergalerie, läuft automatisch" data-build="div.fotos">
-        <div class="gallery-track" id="track">
+      <div class="gallery" id="gallery" role="region" aria-roledescription="Bildergalerie" aria-label="Bildergalerie" data-build="div.fotos">
+        <div class="stage" id="stage">
+          <div class="orbit" id="orbit">
+            <div class="orbit-glow" aria-hidden="true"></div>
+            <div class="orbit-ring" id="orbit-ring" aria-hidden="true"></div>
+            <img class="orbit-figure" src="david-portrait.webp" width="943" height="1500" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <div id="orbit-tiles"></div>
+            <div class="orbit-photo" id="orbit-photo"></div>
+          </div>
+          <div class="stage-meta">
+            <div aria-live="polite">
+              <div class="stage-count" id="stage-count"></div>
+              <div class="stage-title" id="stage-title"></div>
+            </div>
+            <div class="stage-ctrl">
+              <button type="button" id="stage-prev" aria-label="Karussell zurückdrehen">←</button>
+              <button type="button" id="stage-next" aria-label="Karussell weiterdrehen">→</button>
+            </div>
+          </div>
+        </div>
+        <div class="g-src" id="track">
         <figure><img src="galerie/galerie-01.jpg" width="1193" height="793" alt="David als kleiner Junge am Sandkasten, daneben ein Holzlaufrad und ein Eimer" loading="lazy" decoding="async"><figcaption>Kindheit</figcaption></figure>
         <figure><img src="galerie/galerie-16.jpg" width="1218" height="793" alt="Jugendliche im Dachzimmer vor einem Computer mit Joystick" loading="lazy" decoding="async"><figcaption>Jugend, am Computer</figcaption></figure>
         <figure><img src="galerie/galerie-02.jpg" width="1600" height="1072" alt="Der junge David im Modegeschäft, er richtet eine Schaufensterpuppe" loading="lazy" decoding="async"><figcaption>Früher, im Modehandel</figcaption></figure>
@@ -499,31 +544,140 @@
   var agentNo = 0;
   var run = 0;
 
-  // Galerie: läuft endlos von rechts nach links, etwa 55 px pro Sekunde; Finger darauf hält sie kurz an.
+  // Galerie als Karussell: Kacheln kreisen um die Figur. Vorne groß und über der Figur, hinten klein und dahinter.
   var gallery = document.getElementById('gallery');
   var track = document.getElementById('track');
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!calm && gallery && track) {
-    Array.prototype.slice.call(track.children).forEach(function (f) {
-      var c = f.cloneNode(true);
-      c.classList.add('clone');
-      c.setAttribute('aria-hidden', 'true');
-      var im = c.querySelector('img'); if (im) im.alt = '';
-      track.appendChild(c);
+  if (gallery && track) {
+    var items = Array.prototype.slice.call(track.querySelectorAll('figure')).map(function (f) {
+      var im = f.querySelector('img');
+      return { src: im.getAttribute('src'), alt: im.alt, w: im.width, h: im.height, cap: (f.querySelector('figcaption') || {}).textContent || '' };
     });
-    var lastW = 0;
-    var setSpeed = function () {
-      var w = track.scrollWidth / 2;
-      if (Math.abs(w - lastW) < 2) return;
-      lastW = w;
-      track.style.setProperty('--dur', Math.max(30, w / 55).toFixed(1) + 's');
-    };
-    setSpeed();
-    if ('ResizeObserver' in window) { var galleryRo = new ResizeObserver(setSpeed); galleryRo.observe(track); }
-    gallery.classList.add('run');
-    var resume = null;
-    gallery.addEventListener('touchstart', function () { clearTimeout(resume); gallery.classList.add('paused'); }, { passive: true });
-    gallery.addEventListener('touchend', function () { resume = setTimeout(function () { gallery.classList.remove('paused'); }, 1500); });
+    var N = items.length;
+    var orbit = document.getElementById('orbit');
+    var tilesEl = document.getElementById('orbit-tiles');
+    var ring = document.getElementById('orbit-ring');
+    var photoEl = document.getElementById('orbit-photo');
+    var countEl = document.getElementById('stage-count');
+    var titleEl = document.getElementById('stage-title');
+    var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+    var K = 10;                    // Kacheln gleichzeitig auf der Bahn
+    var STEP = Math.PI * 2 / K;
+    var SPEED = Math.PI * 2 / 48;  // eine Runde in 48 Sekunden
+    var angle = 0, target = null, playing = !calm, hover = false, inView = false, open = false, last = 0, nextItem = K, active = -1;
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var tiles = [];
+    for (var k = 0; k < K; k++) (function (k) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'tile';
+      b.innerHTML = '<img alt="" loading="lazy" decoding="async"><span></span>';
+      b.addEventListener('click', function () { openPhoto(b._i); });
+      tilesEl.appendChild(b);
+      var t = { el: b, k: k, back: false };
+      setItem(t, k % N);
+      tiles.push(t);
+    })(k);
+    function setItem(t, i) {
+      t.el._i = i;
+      t.el.querySelector('img').src = items[i].src;
+      t.el.querySelector('span').textContent = items[i].cap;
+      t.el.setAttribute('aria-label', 'Bild ' + (i + 1) + ' von ' + N + ' groß zeigen: ' + items[i].cap);
+    }
+    var W = 0, H = 0, tw = 120;
+    function measure() {
+      W = orbit.clientWidth; H = orbit.clientHeight;
+      tw = Math.max(80, Math.min(156, W * (W < 720 ? 0.238 : 0.106)));
+      orbit.style.setProperty('--tw', tw.toFixed(0) + 'px');
+      ring.style.width = (W * (W < 720 ? 0.8 : 0.6)).toFixed(0) + 'px';
+      ring.style.height = (H * 0.18).toFixed(0) + 'px';
+    }
+    measure();
+    if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); draw(); }).observe(orbit);
+    function draw() {
+      var rx = W * (W < 720 ? 0.4 : 0.3), ry = H * 0.09, cx = W / 2, cy = H * 0.66;
+      var best = -2, bestT = null;
+      tiles.forEach(function (t) {
+        var a = angle + t.k * STEP;
+        var depth = Math.cos(a);              // 1 = ganz vorne, -1 = ganz hinten
+        var x = cx + rx * Math.sin(a), y = cy + ry * depth;
+        var sc = 0.62 + 0.38 * (depth + 1) / 2;
+        var el = t.el;
+        el.style.transform = 'translate(' + (x - tw / 2).toFixed(1) + 'px,' + (y - tw * 0.625).toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
+        el.style.zIndex = depth > 0 ? String(51 + Math.round(depth * 8)) : String(10 + Math.round((depth + 1) * 8));
+        el.style.opacity = (0.35 + 0.65 * (depth + 1) / 2).toFixed(2);
+        // Hinten tauscht die Kachel ihr Bild, so kommen nach und nach alle Fotos vorbei.
+        if (depth < -0.95 && !t.back) { t.back = true; if (N > K) { setItem(t, nextItem % N); nextItem++; } }
+        if (depth > 0) t.back = false;
+        if (depth > best) { best = depth; bestT = t; }
+      });
+      if (bestT && bestT.el._i !== active && !open) markActive(bestT.el._i);
+    }
+    function markActive(i) {
+      active = i;
+      tiles.forEach(function (t) { t.el.classList.toggle('active', t.el._i === i); });
+      countEl.innerHTML = '<b>' + pad(i + 1) + '</b> / ' + pad(N) + ' · Bilder';
+      titleEl.textContent = items[i].cap;
+    }
+    // Mit Maus dreht es nur, solange der Zeiger auf dem Karussell liegt; ohne Maus (Handy) dreht es, solange es sichtbar ist.
+    function running() { return playing && inView && (hover || !canHover) && !open && !document.hidden; }
+    function frame(ts) {
+      var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
+      if (target !== null) {
+        var d = target - angle;
+        if (Math.abs(d) < 0.002) { angle = target; target = null; } else angle += d * Math.min(1, dt * 6);
+      } else if (running()) angle -= SPEED * dt;
+      draw();
+      requestAnimationFrame(frame);
+    }
+    function nudge(dir) {
+      var base = target !== null ? target : angle;
+      target = Math.round(base / STEP) * STEP - dir * STEP;
+      if (calm) { angle = target; target = null; draw(); }
+    }
+    function openPhoto(i) {
+      if (i == null) return;
+      var it = items[i];
+      photoEl.innerHTML = '';
+      var img = new Image(); img.src = it.src; img.alt = it.alt; img.width = it.w; img.height = it.h;
+      photoEl.appendChild(img);
+      open = true; orbit.classList.add('is-open');
+      tiles.forEach(function (t) { t.el.classList.toggle('active', t.el._i === i); });
+      countEl.innerHTML = '<b>' + pad(i + 1) + '</b> / ' + pad(N) + ' · Bilder';
+      titleEl.textContent = it.cap;
+      active = i;
+      photoEl.focus({ preventScroll: true });
+    }
+    function closePhoto() { open = false; orbit.classList.remove('is-open'); active = -1; draw(); }
+    photoEl.setAttribute('tabindex', '-1');
+    photoEl.setAttribute('aria-label', 'Bild groß, zum Schließen daneben klicken oder Escape');
+    // Klick neben das große Bild schließt es; ein Klick auf eine Kachel zeigt direkt das nächste.
+    document.addEventListener('click', function (e) {
+      if (!open) return;
+      var t = e.target;
+      if (t.closest && (t.closest('.orbit-photo img') || t.closest('.tile') || t.closest('.stage-ctrl'))) return;
+      closePhoto();
+    });
+    document.getElementById('stage-prev').addEventListener('click', function () { if (open) closePhoto(); nudge(-1); });
+    document.getElementById('stage-next').addEventListener('click', function () { if (open) closePhoto(); nudge(1); });
+    orbit.addEventListener('mouseenter', function () { hover = true; });
+    orbit.addEventListener('mouseleave', function () { hover = false; });
+    gallery.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && open) closePhoto();
+      else if (e.key === 'ArrowRight') nudge(1);
+      else if (e.key === 'ArrowLeft') nudge(-1);
+    });
+    var sx = null;
+    orbit.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    orbit.addEventListener('touchend', function (e) {
+      if (sx == null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) nudge(dx < 0 ? 1 : -1);
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }, { threshold: 0.2 }).observe(gallery);
+    } else inView = true;
+    gallery.classList.add('stage-on');
+    measure(); draw();
+    requestAnimationFrame(frame);
   }
 
   var building = root.classList.contains('js-build');
