@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Hirschhäuser | Mensch, KI und Vertrieb aus Bünde</title>
+<meta name="claude:search" content="Persönliche Website auf dunklem Nachtblau mit hellblauer Schrift und einem korallroten Akzent, die sich beim Laden und beim Scrollen von vielen kleinen beschrifteten Cursorn sichtbar aufbaut. Abschnitte für Einstieg mit Porträt, Der Mensch, Werdegang als Zeitstrahl, heutige Arbeit, Haltung zu KI, privaten Steckbrief mit laufender Bildergalerie und Links, dazu Impressum und Datenschutz.">
+<meta name="description" content="David Hirschhäuser aus Bünde: erst der Mensch, dann der KI-Experte mit Vertriebs-DNA. Vom Bodensee nach OWL, über 30 Jahre Vertrieb, heute KI im Mittelstand mit COBUS Intelligence.">
+<meta name="author" content="David Hirschhäuser">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://davidhirschhaeuser.de/">
+<meta name="theme-color" content="#060D20">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="David Hirschhäuser">
+<meta property="og:title" content="David Hirschhäuser | Mensch, KI und Vertrieb aus Bünde">
+<meta property="og:description" content="Erst der Mensch, dann der KI-Experte mit Vertriebs-DNA. Vom Bodensee nach OWL, heute KI im Mittelstand.">
+<meta property="og:url" content="https://davidhirschhaeuser.de/">
+<meta property="og:image" content="https://davidhirschhaeuser.de/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="David Hirschhäuser vor dunkelblauem Hintergrund, daneben sein Name">
+<meta property="profile:first_name" content="David">
+<meta property="profile:last_name" content="Hirschhäuser">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="David Hirschhäuser | Mensch, KI und Vertrieb aus Bünde">
+<meta name="twitter:description" content="Erst der Mensch, dann der KI-Experte mit Vertriebs-DNA. Vom Bodensee nach OWL, heute KI im Mittelstand.">
+<meta name="twitter:image" content="https://davidhirschhaeuser.de/og-image.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"David Hirschhäuser","url":"https://davidhirschhaeuser.de/","image":"https://davidhirschhaeuser.de/og-image.jpg","sameAs":["https://www.linkedin.com/in/davidhirschhaeuser/"],"homeLocation":{"@type":"Place","name":"Bünde, Ostwestfalen-Lippe"},"knowsAbout":["Künstliche Intelligenz","Vertrieb","KI im Mittelstand"]}
+</script>
+<link rel="preload" href="fonts/BarlowCondensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<script>
+  // Aufbau-Effekt nur, wenn Bewegung erlaubt ist. Sonst ist alles sofort sichtbar. Es wird nichts im Browser gespeichert.
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && 'IntersectionObserver' in window) document.documentElement.classList.add('js-build');
+  })();
+</script>
+<style>
+  /* VOICE: nahbar, bodenständig, neugierig; erst der Mensch, dann der KI-Experte.
+     IDEA: eine Seite, die vor den Augen von Agenten gebaut wird, wie ein Bauplan bei Nacht.
+     PICTURE: Porträt im Einstieg, dazu Raster und Agenten-Cursor.
+     COLOUR and TYPE: Midnight Navy #060D20, Ice Blue #DCEBFF, Hot Coral #FF5C7A sparsam (ein Wort pro Überschrift, Buttons, Glow); Barlow Condensed, Barlow, IBM Plex Mono, lokal eingebunden.
+     LAYOUT: eine lange Scroll-Seite, Radius 20 px für Bilder und Kästen, mobil einspaltig ohne Querscrollen. */
+  :root {
+    --bg: #060D20;
+    --surface: #0D1732;
+    --ink: #DCEBFF;
+    --muted: #8FA0C4;
+    --line: #1E2B4D;
+    --accent: #FF5C7A;
+    --accent-ink: #060D20;
+    --font-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    --gutter: clamp(16px, 4vw, 56px);
+    --radius: 20px; /* alle Bilder und Kästen */
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.55;
+    position: relative;
+    overflow-x: hidden;
+    hyphens: manual;
+  }
+  img { max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+
+  .mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--muted); }
+  .hi { font-style: normal; color: var(--accent); text-shadow: 0 0 28px rgba(255, 92, 122, .45); }
+  .nowrap { white-space: nowrap; }
+
+  /* Kopfleiste */
+  .bar {
+    position: fixed; inset: 0 0 auto 0; z-index: 60;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 12px var(--gutter);
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo { font-family: var(--font-display); font-weight: 800; font-size: 22px; letter-spacing: .02em; text-decoration: none; }
+  .logo i { font-style: normal; color: var(--accent); }
+  .nav { display: flex; gap: 20px; }
+  .nav a { font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-decoration: none; }
+  .nav a:hover { color: var(--ink); }
+  .btn {
+    font-family: var(--font-mono); font-size: 12px; color: var(--ink); background: transparent;
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; white-space: nowrap; min-height: 32px;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Abschnitte */
+  section { padding: clamp(72px, 12vw, 140px) var(--gutter); border-top: 1px solid var(--line); position: relative; }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  .eyebrow { display: block; margin-bottom: 18px; }
+  h1, h2, h3 { font-family: var(--font-display); text-transform: uppercase; margin: 0; text-wrap: balance; hyphens: none; }
+  h2 { font-size: clamp(44px, 7.4vw, 104px); line-height: .9; font-weight: 800; letter-spacing: -.005em; margin-bottom: clamp(32px, 5vw, 64px); }
+  h3 { font-size: clamp(26px, 3vw, 34px); line-height: 1; font-weight: 700; }
+  p { margin: 0; max-width: 62ch; }
+
+  /* Einstieg */
+  .hero { border-top: 0; padding-top: clamp(110px, 16vw, 170px); padding-bottom: clamp(56px, 8vw, 96px); overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .6;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 75%);
+  }
+  .hero::after {
+    content: ""; position: absolute; pointer-events: none; width: 60vw; height: 60vw; max-width: 760px; max-height: 760px;
+    right: -10vw; top: 0; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 92, 122, .16), transparent 65%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.25fr .9fr; gap: clamp(24px, 4vw, 64px); align-items: end; position: relative; z-index: 1; }
+  .hero-text { container-type: inline-size; min-width: 0; }
+  /* Der Name wird nie getrennt: jede Zeile bleibt ein Wort, die Größe richtet sich nach der Spaltenbreite. */
+  .hero h1 { font-size: clamp(40px, 17cqi, 172px); line-height: .84; font-weight: 800; letter-spacing: -.01em; hyphens: none; }
+  .hero h1 span { display: block; white-space: nowrap; }
+  .hero h1 i { font-style: normal; color: var(--accent); }
+  .hero .lead { font-size: clamp(20px, 2vw, 25px); line-height: 1.4; margin-top: 28px; max-width: 32ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 28px; }
+  .meta span::before { content: "/ "; color: var(--accent); }
+  /* Porträt freigestellt: Ice-Blue-Kante und Coral-Glow, damit der dunkle Pullover nicht im Navy versinkt. */
+  .portrait { position: relative; display: grid; justify-items: center; align-self: end; padding: 48px 48px 0;
+    -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  .portrait-in { position: relative; width: 100%; max-width: 440px; filter: drop-shadow(0 0 1px rgba(220, 235, 255, .55)) drop-shadow(0 0 18px rgba(220, 235, 255, .14)) drop-shadow(0 0 48px rgba(255, 92, 122, .3)); }
+  .portrait::before {
+    content: ""; position: absolute; left: 50%; top: 18%; width: 92%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 92, 122, .30) 0%, rgba(255, 92, 122, .10) 45%, transparent 70%);
+    filter: blur(10px); pointer-events: none;
+  }
+  .portrait img { position: relative; display: block; width: 100%; height: auto; }
+  .scroll-hint { margin-top: clamp(40px, 6vw, 72px); display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
+  .scroll-hint i { width: 48px; height: 1px; background: var(--accent); display: block; flex: none; }
+
+  /* Der Mensch */
+  .two { display: grid; grid-template-columns: 1.3fr .7fr; gap: clamp(24px, 5vw, 80px); align-items: start; }
+  .story p + p { margin-top: 20px; }
+  .story .big { font-size: clamp(22px, 2.3vw, 30px); line-height: 1.35; }
+  .photo {
+    aspect-ratio: 3 / 4; border: 1px dashed var(--muted); background: var(--surface);
+    display: grid; place-items: center; text-align: center; padding: 16px; border-radius: var(--radius);
+  }
+  .photo.pic { padding: 0; border: 1px solid var(--line); overflow: hidden; }
+  .photo.pic img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; display: block; }
+
+  /* Werdegang */
+  .timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .station {
+    display: grid; grid-template-columns: 70px 150px 1fr 1.4fr; gap: 20px; align-items: baseline;
+    padding: 28px 0; border-bottom: 1px solid var(--line);
+  }
+  .station .no { font-family: var(--font-display); font-size: 34px; font-weight: 700; color: var(--muted); }
+  .station .yr { font-family: var(--font-mono); font-size: 13px; color: var(--ink); }
+  .station p { font-size: 17px; }
+  .station.now .no, .station.now .yr { color: var(--accent); }
+
+  /* Heute */
+  .lede { font-size: clamp(22px, 2.3vw, 30px); line-height: 1.35; max-width: 46ch; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: clamp(32px, 5vw, 56px); }
+  .card { background: var(--bg); padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; gap: 14px; min-height: 240px; }
+  .card .mono { color: var(--accent); }
+  .card p { font-size: 17px; }
+
+  /* Überzeugungen */
+  .beliefs { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .belief { display: grid; grid-template-columns: 90px 1fr; gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .belief .no { font-family: var(--font-mono); color: var(--accent); font-size: 13px; }
+  .belief q { quotes: none; font-family: var(--font-display); text-transform: uppercase; font-weight: 700; font-size: clamp(28px, 4vw, 54px); line-height: .95; display: block; text-wrap: balance; }
+
+  /* Steckbrief */
+  .profile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 5vw, 80px); margin: 0 0 clamp(40px, 6vw, 72px); }
+  .profile div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .profile dt { font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .profile dd { margin: 0; font-size: 18px; }
+
+  .gallery-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; }
+  /* Galerie läuft endlos von rechts nach links; Maus oder Finger darauf hält sie an. */
+  .gallery {
+    overflow: hidden; padding-bottom: 12px; margin-inline: calc(var(--gutter) * -1);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  }
+  .gallery-track { display: flex; gap: 14px; width: max-content; }
+  .gallery.run .gallery-track { animation: drift var(--dur, 120s) linear infinite; }
+  .gallery.run:hover .gallery-track, .gallery.paused .gallery-track { animation-play-state: paused; }
+  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 7px)); } }
+  @media (prefers-reduced-motion: reduce) {
+    .gallery { overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: 0; -webkit-mask-image: none; mask-image: none; }
+    .gallery-track { animation: none !important; }
+    .gallery .clone { display: none; }
+  }
+  .gallery figure {
+    flex: 0 0 auto; min-width: 0; margin: 0; scroll-snap-align: start;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  /* Feste Höhe, Breite folgt dem Bildformat; auf dem Handy höchstens 82 % der Breite, damit das nächste Bild anschaut. */
+  .gallery img {
+    display: block; height: clamp(280px, 40vw, 440px); width: auto; max-width: min(82vw, 660px);
+    object-fit: cover; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line);
+  }
+  .gallery figcaption { font-family: var(--font-mono); font-size: 12px; color: var(--muted); padding-left: 4px; }
+
+  /* Abschluss */
+  .outro h2 { font-size: clamp(60px, 11vw, 160px); }
+  .outro .lede { margin-bottom: clamp(28px, 4vw, 48px); }
+  .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .links a {
+    background: var(--bg); padding: clamp(22px, 3vw, 34px); text-decoration: none; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 16px;
+    font-family: var(--font-display); font-size: clamp(28px, 3.6vw, 46px); font-weight: 700; text-transform: uppercase; transition: background .2s, color .2s;
+  }
+  .links a:hover { background: var(--accent); color: var(--accent-ink); }
+  footer { padding: 28px var(--gutter) 80px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+  footer a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* Aufbau-Effekt */
+  .js-build [data-build] { opacity: 0; }
+  .js-build [data-build].built { opacity: 1; animation: reveal .6s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes reveal {
+    0%   { clip-path: inset(0 100% 0 0); filter: brightness(1.8); }
+    60%  { filter: brightness(1.2); }
+    100% { clip-path: inset(0 0 0 0); filter: none; }
+  }
+  #layer { position: absolute; inset: 0 auto auto 0; width: 100%; height: 0; pointer-events: none; z-index: 40; }
+  .agent { position: absolute; left: 0; top: 0; will-change: transform; display: flex; align-items: flex-start; gap: 2px; color: var(--accent); }
+  .agent svg { width: 14px; height: 18px; display: block; filter: drop-shadow(0 0 6px rgba(255, 92, 122, .6)); }
+  .agent span {
+    font-family: var(--font-mono); font-size: 10px; line-height: 1; padding: 3px 5px; margin-top: 12px;
+    background: var(--ink); color: var(--bg); border-radius: 2px; white-space: nowrap;
+  }
+  /* Bauplan-Linien in Ice Blue, Coral bleibt den Cursorn vorbehalten. */
+  .wire {
+    position: absolute; border: 1px dashed rgba(220, 235, 255, .55); border-radius: var(--radius);
+    background: rgba(220, 235, 255, .04);
+    transition: opacity .5s;
+  }
+  .wire em {
+    position: absolute; top: -17px; left: 14px; font-style: normal; border-radius: 4px; font-family: var(--font-mono); font-size: 10px;
+    color: var(--bg); background: var(--ink); padding: 1px 5px; white-space: nowrap;
+  }
+  .guide { position: absolute; height: 1px; background: var(--ink); opacity: .18; transform-origin: left; }
+  .guide.v { width: 1px; transform-origin: top; }
+
+  .ticker {
+    position: fixed; left: var(--gutter); bottom: 16px; z-index: 60; display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-mono); font-size: 12px; color: var(--ink);
+    background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px;
+    transition: opacity .4s;
+  }
+  .ticker i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: block; box-shadow: 0 0 8px var(--accent); }
+  .ticker.busy i { animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: .2; } }
+  .ticker.idle { opacity: .6; }
+
+  /* Handy und Tablet */
+  @media (max-width: 900px) {
+    .nav { display: none; }
+    .hero-grid, .two { grid-template-columns: 1fr; }
+    .portrait { max-width: 400px; width: 100%; margin: 0 auto; padding: 32px 30px 0; }
+    .photo { max-width: 360px; }
+    .station { grid-template-columns: 52px minmax(0, 1fr); gap: 8px 14px; }
+    .station > .yr, .station > h3, .station > p { grid-column: 2; }
+    .cards { grid-template-columns: 1fr; }
+    .card { min-height: 0; }
+    .profile { grid-template-columns: 1fr; }
+    .links { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    body { font-size: 17px; }
+    .btn-label { display: none; }
+    .belief { grid-template-columns: 1fr; gap: 6px; }
+    .profile div { grid-template-columns: 1fr; gap: 4px; }
+    .ticker { right: var(--gutter); justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js-build [data-build] { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="logo" href="#start" aria-label="Zum Anfang">DH<i>.</i></a>
+  <nav class="nav" aria-label="Abschnitte">
+    <a href="#mensch">Mensch</a>
+    <a href="#werdegang">Werdegang</a>
+    <a href="#heute">Heute</a>
+    <a href="#denken">Denken</a>
+    <a href="#privat">Privat</a>
+  </nav>
+  <button class="btn" id="rebuild" type="button">↻ <span class="btn-label">Neu aufbauen</span></button>
+</header>
+
+<div id="layer" aria-hidden="true"></div>
+
+<main>
+  <section class="hero" id="start" data-name="Einstieg">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <span class="mono eyebrow" data-build="span.hallo">Hallo, ich bin</span>
+        <h1 data-build="h1"><span>David</span><span>Hirschhäuser<i>.</i></span></h1>
+        <p class="lead" data-build="p.satz">Ich komme aus Bünde, rede gern, höre lieber zu und bin neugierig geblieben.</p>
+        <div class="meta mono" data-build="div.meta">
+          <span>Bünde, OWL</span><span>KI und Vertrieb</span><span>ab 2027 COBUS Intelligence</span>
+        </div>
+      </div>
+      <div class="portrait" data-build="img.portrait">
+        <div class="portrait-in"><img src="david-portrait.webp" width="943" height="1500" alt="David Hirschhäuser, lächelnd, im schwarzen Pullover" decoding="async" fetchpriority="high"></div>
+      </div>
+    </div>
+    <div class="wrap scroll-hint mono" data-build="div.hint"><i></i>Weiterscrollen, die Seite baut sich Abschnitt für Abschnitt auf</div>
+  </section>
+
+  <section id="mensch" data-name="Der Mensch">
+    <div class="wrap">
+      <span class="mono eyebrow" data-build="span">01 · Der Mensch</span>
+      <h2 data-build="h2">Wer ich <em class="hi">bin.</em></h2>
+      <div class="two">
+        <div class="story">
+          <p class="big" data-build="p.herkunft">Vom Bodensee nach Ostwestfalen. Für ein typisches Schwabenkind ist das ein ziemlich weiter Weg. Beruflich zog es mich Station für Station nach Norden: Salzburg, München, Düsseldorf, Bielefeld. In Bünde bin ich geblieben. Hier lebe ich mit meiner Frau und unseren zwei Kindern, und hier bin ich privat wie beruflich „verhaftet“. Sehr gern übrigens.</p>
+          <p data-build="p.antrieb">Routine? Langweilt mich. Neue Themen und neue Technologien dagegen wecken mich jeden Morgen. Was mich antreibt, ist Neugier, die Lust, etwas aufzubauen, und der Wunsch, Menschen nach vorn zu bringen. Denn bei aller KI und Digitalisierung bleiben Menschen für mich das größte Gut.</p>
+          <p data-build="p.weg">Gerade verlief mein Weg nie. Es gab Höhen und ziemlich viele Tiefen. Aus jeder habe ich etwas mitgenommen, und genau diese Erfahrung ist unbezahlbar. Geblieben sind Beharrlichkeit, Mut, Fleiß und Verlässlichkeit. Stolz macht mich, heute da zu stehen, wo ich stehe. Am meisten aber meine Frau und unsere beiden Kinder. Neben der Gesundheit gibt es nichts Wichtigeres.</p>
+        </div>
+        <div class="photo pic" data-build="img.kinderbild">
+          <img src="galerie/galerie-01.jpg" width="1193" height="793" alt="David als kleiner Junge am Sandkasten" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="werdegang" data-name="Werdegang">
+    <div class="wrap">
+      <span class="mono eyebrow" data-build="span">02 · Werdegang</span>
+      <h2 data-build="h2">Wie ich <em class="hi">hierher</em> kam.</h2>
+      <ol class="timeline">
+        <li class="station" data-build="li.station-01">
+          <span class="no">01</span><span class="yr">Herkunft</span>
+          <h3>Wo alles anfing</h3>
+          <p>Langenargen, ein kleines Städtchen direkt am Bodensee. Mit 14 habe ich meinen Amiga 500 aufgeschraubt und mit meinem besten Freund ein eigenes Computermagazin herausgebracht. Einmal im Monat, für 5 D-Mark. Technik hat mich seitdem nicht mehr losgelassen.</p>
+        </li>
+        <li class="station" data-build="li.station-02">
+          <span class="no">02</span><span class="yr">Ausbildung</span>
+          <h3>Zwei Lehrjahre, zwei Schulen</h3>
+          <p>Eigentlich wollte ich Banker werden. Oder Reiseverkehrskaufmann. Meine Mutter hatte andere Pläne und schickte mich in den Einzelhandel, zum Glück. In Ravensburg habe ich im Textilhandel gelernt, streng, aber richtig gut. Das hat mich in die richtige Bahn gelenkt, und den Betrieb besuche ich bis heute. Dann Stuttgart: Zivildienst im Krankenhaus und nebenbei ein Job in einem sehr hochwertigen Modegeschäft. Dort habe ich gelernt, auf jedes Detail zu achten.</p>
+        </li>
+        <li class="station" data-build="li.station-03">
+          <span class="no">03</span><span class="yr">Vertrieb</span>
+          <h3>Dreißig Jahre Vertrieb</h3>
+          <p>In München wurde der Vertrieb meine dritte Ausbildung. Ein eigenes Gebiet, ein eigener Kundenstamm, die Ergebnisse in meiner Verantwortung. Dort habe ich Verkaufen von Grund auf gelernt. Es folgten weitere Stationen in der Textilbranche und am Ende über 30 Jahre Vertrieb und Beratung.</p>
+        </li>
+        <li class="station" data-build="li.station-04">
+          <span class="no">04</span><span class="yr">Umweg</span>
+          <h3>Was nicht geklappt hat</h3>
+          <p>In der Corona-Zeit stand ich von einem Tag auf den anderen ohne Job da. Rückblickend hat mich genau das weitergebracht. Nach Regen kommt Sonne, das war schon immer so.</p>
+        </li>
+        <li class="station" data-build="li.station-05">
+          <span class="no">05</span><span class="yr">2022</span>
+          <h3>Der Sprung</h3>
+          <p>Statt der nächsten Festanstellung kam die Selbstständigkeit. Über einen kleinen Umweg habe ich DH Studio Consulting gegründet, damals eine Vertriebsberatung für Unternehmen.</p>
+        </li>
+        <li class="station" data-build="li.station-06">
+          <span class="no">06</span><span class="yr">Ende 2022</span>
+          <h3>Der Schritt zur KI</h3>
+          <p>Dann kam ChatGPT, und ich war von Anfang an dabei. Eigentlich wollte ich KI nur in meine Beratung einbauen. Also habe ich mich jeden Abend hingesetzt, getestet, ausprobiert. Dann kam ein Anruf: ob ich auf einem Event sprechen will. Daraus wurden die ersten Kunden, eigene Workshops, Keynotes und schließlich die Begleitung von Unternehmen. Zufall? Vielleicht. Aber genau mein Thema. Später kam das IHK-Zertifikat in KI dazu.</p>
+        </li>
+        <li class="station now" data-build="li.station-07">
+          <span class="no">07</span><span class="yr">2027</span>
+          <h3>COBUS Intelligence</h3>
+          <p>Ab 2027 führe ich COBUS Intelligence in Bünde als Geschäftsführer und Mitgesellschafter.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="heute" data-name="Heute">
+    <div class="wrap">
+      <span class="mono eyebrow" data-build="span">03 · Heute</span>
+      <h2 data-build="h2">Was ich <em class="hi">heute</em> mache.</h2>
+      <p class="lede" data-build="p.cobus">Ab 2027 führe ich COBUS Intelligence in Bünde, als Mitgründer und Geschäftsführer. Unser Feld ist der Mittelstand, bundesweit. Unser Anspruch: KI so einführen, dass sie bleibt. Das ist ein Prozess und kein Vier-Wochen-Projekt. Das wünschen sich zwar alle, aber so funktioniert es nicht. Zumindest heute nicht.</p>
+      <div class="cards">
+        <article class="card" data-build="article.arbeit">
+          <span class="mono">Arbeit</span>
+          <h3>Wie wir arbeiten</h3>
+          <p>Mal schauen wir uns Prozesse an, mal stehen wir mit Teams oder Führungskräften im Workshop, mal begleiten wir ein Unternehmen über eine längere Zeit als externer KI-Beauftragter.</p>
+        </article>
+        <article class="card" data-build="article.team">
+          <span class="mono">Team</span>
+          <h3>Unsere Berater</h3>
+          <p>Unsere Berater suchen wir ganz bewusst unter Quereinsteigern: KI-affin, mit Vertriebsgenen. Ausgebildet werden sie bei uns, und zwar von mir.</p>
+        </article>
+        <article class="card" data-build="article.buehne">
+          <span class="mono">Bühne</span>
+          <h3>Vorträge</h3>
+          <p>Auf der Bühne spreche ich über KI im Mittelstand und bin Mitveranstalter einer jährlichen KI-Veranstaltung mit Labs, die im Juni 2027 startet.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="denken" data-name="Überzeugungen">
+    <div class="wrap">
+      <span class="mono eyebrow" data-build="span">04 · Haltung</span>
+      <h2 data-build="h2">Wie ich über <em class="hi">KI</em> denke.</h2>
+      <div class="beliefs">
+        <div class="belief" data-build="q.01"><span class="no">01</span><q>KI scheitert im Mittelstand selten an der Technik, sondern daran, dass sich niemand kümmert.</q></div>
+        <div class="belief" data-build="q.02"><span class="no">02</span><q>KI ersetzt keine Menschen, sie unterstützt sie.</q></div>
+        <div class="belief" data-build="q.03"><span class="no">03</span><q>Gute KI-Einführung fängt mit Zuhören an.</q></div>
+        <div class="belief" data-build="q.04"><span class="no">04</span><q>Wer KI erklärt, lernt jeden Tag selbst dazu.</q></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privat" data-name="Privat">
+    <div class="wrap">
+      <span class="mono eyebrow" data-build="span">05 · Privat</span>
+      <h2 data-build="h2">Privat, in <em class="hi">kurz.</em></h2>
+      <dl class="profile">
+        <div data-build="dt.heimat"><dt>Heimat</dt><dd>Früher Bodensee, heute Bünde, OWL. Und zur Hälfte Holländer: Die halbe Familie lebt in den Niederlanden.</dd></div>
+        <div data-build="dt.hobbys"><dt>Hobbys</dt><dd>Streetfotografie, am liebsten mit einer Gruppe und gern auch im Ausland. Mein Weg, die Birne zu lüften. Kommt gerade leider zu kurz.</dd></div>
+        <div data-build="dt.ort"><dt>Lieblingsort</dt><dd>Zu Hause bei meiner Familie. Gleich danach: Lago Maggiore und Amsterdam.</dd></div>
+        <div data-build="dt.reisen"><dt>Reisen</dt><dd>Sylt, immer wieder. Abschalten, viel Natur und richtig gutes Essen, ganz anders als im Fernsehen. Als Nächstes steht Mallorca auf dem Zettel, dazwischen viele Kurztrips.</dd></div>
+        <div data-build="dt.projekte"><dt>Projekte</dt><dd>Engagement im Förderverein in meinem Viertel. Programmieren und Tools bauen, zum Beispiel meine eigene KI-Lern-App. Und ein Stapel Bücher, der schon auf mich wartet.</dd></div>
+      </dl>
+      <div class="gallery-head" data-build="div.galerie">
+        <span class="mono">Bilder · Kindheit, Fotografie, unterwegs</span>
+      </div>
+      <div class="gallery" id="gallery" aria-label="Bildergalerie, läuft automatisch" data-build="div.fotos">
+        <div class="gallery-track" id="track">
+        <figure><img src="galerie/galerie-01.jpg" width="1193" height="793" alt="David als kleiner Junge am Sandkasten, daneben ein Holzlaufrad und ein Eimer" loading="lazy" decoding="async"><figcaption>Kindheit</figcaption></figure>
+        <figure><img src="galerie/galerie-16.jpg" width="1218" height="793" alt="Jugendliche im Dachzimmer vor einem Computer mit Joystick" loading="lazy" decoding="async"><figcaption>Jugend, am Computer</figcaption></figure>
+        <figure><img src="galerie/galerie-02.jpg" width="1600" height="1072" alt="Der junge David im Modegeschäft, er richtet eine Schaufensterpuppe" loading="lazy" decoding="async"><figcaption>Früher, im Modehandel</figcaption></figure>
+        <figure><img src="galerie/galerie-03.jpg" width="1600" height="1088" alt="Der junge David am Schreibtisch mit Telefonhörer am Ohr" loading="lazy" decoding="async"><figcaption>Früher</figcaption></figure>
+        <figure><img src="galerie/galerie-04.jpg" width="1600" height="1067" alt="David im Anzug hält eine Kamera vors Gesicht, vor rosa Holzwand" loading="lazy" decoding="async"><figcaption>Fotografie</figcaption></figure>
+        <figure><img src="galerie/galerie-05.jpg" width="1066" height="1600" alt="David fotografiert am Hafenbecken vor moderner Architektur" loading="lazy" decoding="async"><figcaption>Fotografie</figcaption></figure>
+        <figure><img src="galerie/galerie-06.jpg" width="1600" height="1065" alt="David mit Teleobjektiv an einem Geländer am Wasser" loading="lazy" decoding="async"><figcaption>Fotografie</figcaption></figure>
+        <figure><img src="galerie/galerie-07.jpg" width="1066" height="1600" alt="David in Regenjacke mit Kamera in der Hand" loading="lazy" decoding="async"><figcaption>Fotografie, auch bei Regen</figcaption></figure>
+        <figure><img src="galerie/galerie-08.jpg" width="1600" height="1067" alt="David lehnt hinter einer riesigen gezeichneten Kamera vor rosa Wand" loading="lazy" decoding="async"><figcaption>Fotografie, mal anders</figcaption></figure>
+        <figure><img src="galerie/galerie-09.jpg" width="1067" height="1600" alt="David vor einer pinken Wand mit Neonschrift" loading="lazy" decoding="async"><figcaption>Unterwegs</figcaption></figure>
+        <figure><img src="galerie/galerie-10.jpg" width="1600" height="1067" alt="David steht auf einem Platz vor einem Museum mit geschwungener Architektur" loading="lazy" decoding="async"><figcaption>Unterwegs</figcaption></figure>
+        <figure><img src="galerie/galerie-11.jpg" width="968" height="1452" alt="David in Strickjacke an einer weißen Backsteinwand" loading="lazy" decoding="async"><figcaption>Porträt</figcaption></figure>
+        <figure><img src="galerie/galerie-12.jpg" width="1600" height="1200" alt="David steht im Dünengras und blickt aufs Meer" loading="lazy" decoding="async"><figcaption>Am Meer</figcaption></figure>
+        <figure><img src="galerie/galerie-13.jpg" width="900" height="1600" alt="David mit Sonnenbrille und Kaffeebecher am Strand" loading="lazy" decoding="async"><figcaption>Am Strand</figcaption></figure>
+        <figure><img src="galerie/galerie-17.jpg" width="1200" height="1600" alt="David mit Familie barfuß in der Brandung" loading="lazy" decoding="async"><figcaption>Familie</figcaption></figure>
+        <figure><img src="galerie/galerie-18.jpg" width="1600" height="900" alt="Selfie von David zu zweit am Strand" loading="lazy" decoding="async"><figcaption>Zu zweit</figcaption></figure>
+        <figure><img src="galerie/galerie-19.jpg" width="900" height="1600" alt="David zu zweit auf einem Sofa am Abend" loading="lazy" decoding="async"><figcaption>Zu zweit</figcaption></figure>
+        <figure><img src="galerie/galerie-20.jpg" width="828" height="1012" alt="David mit Baby auf dem Arm vor gestreifter Wand" loading="lazy" decoding="async"><figcaption>Familie</figcaption></figure>
+        <figure><img src="galerie/galerie-14.jpg" width="900" height="1600" alt="David trinkt Espresso aus einem Glas in der Sonne" loading="lazy" decoding="async"><figcaption>Kurze Pause</figcaption></figure>
+        <figure><img src="galerie/galerie-15.jpg" width="1067" height="1600" alt="David spricht mit Mikrofon vor einer Leinwand" loading="lazy" decoding="async"><figcaption>Auf der Bühne</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="outro" id="kontakt" data-name="Abschluss">
+    <div class="wrap">
+      <span class="mono eyebrow" data-build="span">06 · Weiter</span>
+      <h2 data-build="h2">Mehr von <em class="hi">mir.</em></h2>
+      <p class="lede" data-build="p.kontakt">Wer mehr über mich wissen will, findet mich auf LinkedIn. Für Vorträge, Workshops und alles rund um KI im Mittelstand geht es direkt zu COBUS Intelligence.</p>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/davidhirschhaeuser/" target="_blank" rel="noopener" data-build="a.linkedin">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://www.cobus-intelligence.de" target="_blank" rel="noopener" data-build="a.cobus">COBUS Intelligence <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="mono">
+  <span>© 2026 <span class="nowrap">David Hirschhäuser</span> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
+  <span>Diese Seite wird bei jedem Besuch von KI-Agenten neu aufgebaut.</span>
+</footer>
+
+<div class="ticker idle" id="ticker" role="status" aria-live="polite"><i></i><span id="ticker-text">Bereit</span></div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var layer = document.getElementById('layer');
+  var tickerEl = document.getElementById('ticker');
+  var tickerText = document.getElementById('ticker-text');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+  var agentNo = 0;
+  var run = 0;
+
+  // Galerie: läuft endlos von rechts nach links, etwa 55 px pro Sekunde; Finger darauf hält sie kurz an.
+  var gallery = document.getElementById('gallery');
+  var track = document.getElementById('track');
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm && gallery && track) {
+    Array.prototype.slice.call(track.children).forEach(function (f) {
+      var c = f.cloneNode(true);
+      c.classList.add('clone');
+      c.setAttribute('aria-hidden', 'true');
+      var im = c.querySelector('img'); if (im) im.alt = '';
+      track.appendChild(c);
+    });
+    var lastW = 0;
+    var setSpeed = function () {
+      var w = track.scrollWidth / 2;
+      if (Math.abs(w - lastW) < 2) return;
+      lastW = w;
+      track.style.setProperty('--dur', Math.max(30, w / 55).toFixed(1) + 's');
+    };
+    setSpeed();
+    if ('ResizeObserver' in window) { var galleryRo = new ResizeObserver(setSpeed); galleryRo.observe(track); }
+    gallery.classList.add('run');
+    var resume = null;
+    gallery.addEventListener('touchstart', function () { clearTimeout(resume); gallery.classList.add('paused'); }, { passive: true });
+    gallery.addEventListener('touchend', function () { resume = setTimeout(function () { gallery.classList.remove('paused'); }, 1500); });
+  }
+
+  var building = root.classList.contains('js-build');
+  var builtCount = 0;
+  function setTicker(text, busy) {
+    tickerText.textContent = text;
+    tickerEl.classList.toggle('busy', !!busy);
+    tickerEl.classList.toggle('idle', !busy);
+  }
+  if (!building) { setTicker('Aufbau-Effekt aus', false); }
+
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function docRect(el) {
+    var r = el.getBoundingClientRect();
+    return { x: r.left + window.scrollX, y: r.top + window.scrollY, w: r.width, h: r.height };
+  }
+  var arrow = '<svg viewBox="0 0 14 18"><path d="M1 1 L1 15 L4.6 11.6 L7.2 17 L9.4 16 L6.9 10.7 L12 10.7 Z" fill="currentColor" stroke="#060D20" stroke-width="1"/></svg>';
+
+  function makeAgent(x, y) {
+    agentNo = agentNo % 24 + 1;
+    var el = document.createElement('div');
+    el.className = 'agent';
+    el.innerHTML = arrow + '<span>agent-' + String(agentNo).padStart(2, '0') + '</span>';
+    el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    layer.appendChild(el);
+    return { el: el, x: x, y: y };
+  }
+  function move(a, x, y, ms) {
+    var anim = a.el.animate(
+      [{ transform: 'translate(' + a.x + 'px,' + a.y + 'px)' }, { transform: 'translate(' + x + 'px,' + y + 'px)' }],
+      { duration: ms, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'forwards' }
+    );
+    a.x = x; a.y = y;
+    return anim.finished.catch(function () {});
+  }
+
+  function guides(sec) {
+    var r = docRect(sec);
+    var lines = [];
+    for (var i = 0; i < 3; i++) {
+      var h = document.createElement('div');
+      h.className = 'guide';
+      h.style.left = r.x + 'px'; h.style.width = r.w + 'px';
+      h.style.top = (r.y + 60 + Math.random() * Math.min(r.h - 120, 700)) + 'px';
+      layer.appendChild(h); lines.push(h);
+      h.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700 + i * 150, easing: 'ease-out', fill: 'forwards' });
+      var v = document.createElement('div');
+      v.className = 'guide v';
+      v.style.top = r.y + 'px'; v.style.height = Math.min(r.h, 900) + 'px';
+      v.style.left = (r.x + 40 + Math.random() * (r.w - 80)) + 'px';
+      layer.appendChild(v); lines.push(v);
+      v.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800 + i * 150, easing: 'ease-out', fill: 'forwards' });
+    }
+    return lines;
+  }
+
+  async function buildBlock(a, block, token) {
+    if (token !== run) return;
+    var r = docRect(block);
+    var dist = Math.hypot(r.x - a.x, r.y - a.y);
+    await move(a, r.x, r.y, Math.min(900, 380 + dist * 0.45));
+    if (token !== run) return;
+    var wire = document.createElement('div');
+    wire.className = 'wire';
+    wire.style.left = r.x + 'px'; wire.style.top = r.y + 'px'; wire.style.height = r.h + 'px'; wire.style.width = r.w + 'px';
+    var tag = document.createElement('em');
+    tag.textContent = block.dataset.build || 'div';
+    wire.appendChild(tag);
+    layer.appendChild(wire);
+    var draw = Math.min(650, 260 + r.w * 0.35);
+    wire.animate([{ clipPath: 'inset(-20px 100% 0 0)' }, { clipPath: 'inset(-20px 0 0 0)' }], { duration: draw, easing: 'linear', fill: 'forwards' });
+    await move(a, r.x + r.w - 4, r.y + Math.min(r.h - 6, 40), draw);
+    block.classList.add('built');
+    setTimeout(function () { wire.style.opacity = '0'; setTimeout(function () { wire.remove(); }, 550); }, 260);
+    await sleep(120);
+  }
+
+  async function buildSection(sec) {
+    if (!building || sec.dataset.state) return;
+    var token = run;
+    sec.dataset.state = 'building';
+    var blocks = Array.prototype.slice.call(sec.querySelectorAll('[data-build]'));
+    var n = Math.max(3, Math.min(8, blocks.length));
+    setTicker(n + ' Agenten bauen: ' + sec.dataset.name, true);
+    var lines = guides(sec);
+    var r = docRect(sec);
+    var top = Math.max(r.y, window.scrollY);
+    var maxX = Math.max(0, document.documentElement.clientWidth - 90);
+    var agents = [];
+    for (var i = 0; i < n; i++) {
+      var x = Math.random() < .5 ? (i % 2 === 0 ? r.x : maxX) : r.x + Math.random() * r.w;
+      agents.push(makeAgent(Math.min(x, maxX), top + Math.random() * Math.min(window.innerHeight, r.h)));
+    }
+    var queues = agents.map(function () { return []; });
+    blocks.forEach(function (b, i) { queues[i % n].push(b); });
+    await Promise.all(agents.map(async function (a, i) {
+      await sleep(i * 110);
+      for (var k = 0; k < queues[i].length; k++) await buildBlock(a, queues[i][k], token);
+      a.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' });
+      setTimeout(function () { a.el.remove(); }, 420);
+    }));
+    lines.forEach(function (l) { l.style.transition = 'opacity .8s'; l.style.opacity = '0'; setTimeout(function () { l.remove(); }, 850); });
+    if (token !== run) return;
+    blocks.forEach(function (b) { b.classList.add('built'); });
+    sec.dataset.state = 'done';
+    builtCount++;
+    setTicker(builtCount === sections.length ? 'Fertig · ' + sections.length + ' Abschnitte gebaut' : sec.dataset.name + ' steht · ' + builtCount + ' von ' + sections.length, false);
+  }
+
+  var io = null;
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && io) sections.forEach(function (s) { io.unobserve(s); if (!s.dataset.state) io.observe(s); });
+  });
+  function start() {
+    if (!building) return;
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting && !document.hidden) buildSection(e.target); });
+    }, { threshold: 0.12 });
+    sections.forEach(function (s) { io.observe(s); });
+  }
+
+  document.getElementById('rebuild').addEventListener('click', function () {
+    run++;
+    layer.innerHTML = '';
+    builtCount = 0;
+    building = true;
+    root.classList.add('js-build');
+    sections.forEach(function (s) { delete s.dataset.state; s.querySelectorAll('.built').forEach(function (b) { b.classList.remove('built'); }); });
+    if (io) io.disconnect();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    setTimeout(start, 60);
+  });
+
+  // Erst starten, wenn die Seite wirklich sichtbar ist (Vorschau-Frames laden oft unsichtbar vor)
+  // und gemalt wurde. Auf Schriften höchstens 1,2 s warten.
+  var started = false;
+  function kick() {
+    if (started || document.hidden) return;
+    started = true;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(start, 200); }); });
+  }
+  function whenVisible() {
+    if (!document.hidden) kick();
+    document.addEventListener('visibilitychange', kick);
+    window.addEventListener('pageshow', kick);
+    window.addEventListener('focus', kick);
+  }
+  var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+  Promise.race([fontsReady, sleep(1200)]).then(whenVisible);
+})();
+</script>
+</body>
+</html>
